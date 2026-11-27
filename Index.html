@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOME DECO EXPERT | Interior & Furniture in Deoghar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --espresso: #2B1D14;
+      --espresso-light: #3E2A1E;
+      --gold: #C69C46;
+      --gold-hover: #B08735;
+      --cream: #FAF6F0;
+      --cream-dark: #F0E8DC;
+      --text-dark: #241912;
+      --text-muted: #6A584C;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+    /* Header */
+    header {
+      background: var(--espresso);
+      color: var(--cream);
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(198, 156, 70, 0.3);
+    }
+    .logo { font-size: 1.4rem; font-weight: 700; color: var(--gold); letter-spacing: 1px; }
+    .logo span { color: var(--cream); font-weight: 400; }
+    nav a {
+      color: var(--cream);
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(rgba(43, 29, 20, 0.85), rgba(43, 29, 20, 0.9)),
+                  url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=80') center/cover;
+      color: var(--cream);
+      text-align: center;
+      padding: 100px 6%;
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(198, 156, 70, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: 2.8rem; max-width: 800px; margin: 0 auto 18px; line-height: 1.2; }
+    .hero p { max-width: 650px; margin: 0 auto 30px; color: #E2D6C8; font-size: 1.05rem; }
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--espresso);
+      padding: 14px 28px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn:hover { background: var(--gold-hover); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      margin-left: 12px;
+    }
+    .btn-outline:hover { background: var(--gold); color: var(--espresso); }
+
+    /* Sections */
+    section { padding: 75px 6%; }
+    .section-title { text-align: center; margin-bottom: 45px; }
+    .section-title h2 { font-size: 2.2rem; color: var(--espresso); margin-bottom: 10px; }
+    .section-title p { color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+
+    /* About */
+    .about-box {
+      background: var(--cream-dark);
+      border-left: 5px solid var(--gold);
+      padding: 35px;
+      border-radius: 10px;
+      max-width: 950px;
+      margin: 0 auto;
+    }
+    .about-box h3 { color: var(--espresso); margin-bottom: 12px; font-size: 1.5rem; }
+
+    /* Services */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #FFFFFF;
+      padding: 28px;
+      border-radius: 10px;
+      border: 1px solid #E6DCD0;
+      box-shadow: 0 6px 18px rgba(43, 29, 20, 0.05);
+      transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-5px); border-color: var(--gold); }
+    .card h3 { color: var(--espresso); margin-bottom: 10px; font-size: 1.3rem; }
+    .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* Calculator */
+    .calc-section { background: var(--espresso); color: var(--cream); }
+    .calc-section .section-title h2 { color: var(--gold); }
+    .calc-section .section-title p { color: #D5C7B8; }
+    .calc-box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--espresso-light);
+      padding: 32px;
+      border-radius: 12px;
+      border: 1px solid rgba(198, 156, 70, 0.4);
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; margin-bottom: 6px; font-weight: 500; color: var(--gold); }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #5C4333;
+      background: var(--espresso);
+      color: var(--cream);
+      font-size: 1rem;
+    }
+    .estimate-result {
+      background: rgba(198, 156, 70, 0.15);
+      border: 1px dashed var(--gold);
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* Footer */
+    footer {
+      background: #1C120C;
+      color: #D5C7B8;
+      padding: 50px 6% 25px;
+      text-align: center;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto 30px;
+      text-align: left;
+    }
+    .contact-item h4 { color: var(--gold); margin-bottom: 8px; }
+    .copyright { border-top: 1px solid #36251B; padding-top: 20px; font-size: 0.85rem; }
+
+    @media (max-width: 680px) {
+      .hero h1 { font-size: 2rem; }
+      nav { display: none; }
+      .btn-outline { margin-left: 0; margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">HOME DECO <span>EXPERT</span></div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#calculator">Estimate</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="badge">Deoghar's Trusted Interior & Furniture Studio</div>
+    <h1>Crafting Modern Spaces & Custom Furniture</h1>
+    <p>From modular kitchens and designer wardrobes to complete turnkey home renovations—built with precision craftsmanship in Chittolodhiya, Deoghar.</p>
+    <a href="#calculator" class="btn">Get Free Estimate</a>
+    <a href="https://wa.me/917991190411?text=Hello%20Home%20Deco%20Expert,%20I%20want%20to%20inquire%20about%20interior%20and%20furniture%20work." target="_blank" class="btn btn-outline">WhatsApp Us</a>
+  </section>
+
+  <section id="about">
+    <div class="about-box">
+      <h3>About HOME DECO EXPERT</h3>
+      <p>Located near Medha Dhood Factory in Chittolodhiya, Deoghar, <strong>HOME DECO EXPERT</strong> specializes in durable plywood & PVC woodwork, custom residential furniture, and end-to-end interior transformations. We blend functionality, modern aesthetics, and quality materials tailored to your budget.</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-title">
+      <h2>Our Core Services</h2>
+      <p>Complete woodwork, furniture, and interior solutions under one roof</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>1. Modular Kitchens</h3>
+        <p>Space-saving, water-resistant, and sleek modular kitchen designs with soft-close hardware and modern finishes.</p>
+      </div>
+      <div class="card">
+        <h3>2. Designer Beds</h3>
+        <p>Custom hydraulic storage beds, king/queen wooden frames, and upholstered headboards crafted for comfort and strength.</p>
+      </div>
+      <div class="card">
+        <h3>3. Custom Wardrobes & Almirahs</h3>
+        <p>Sliding and hinged wardrobes, loft storage, and dressing units tailored to your bedroom dimensions.</p>
+      </div>
+      <div class="card">
+        <h3>4. Plywood & PVC Work</h3>
+        <p>Termite-proof PVC wall panels, false ceilings, TV units, vanity cabinets, and decorative partitions.</p>
+      </div>
+      <div class="card">
+        <h3>5. Living Room Furniture</h3>
+        <p>Custom sofa sets, center tables, showcase units, and modern wall paneling to elevate your living area.</p>
+      </div>
+      <div class="card">
+        <h3>6. Turnkey Renovations</h3>
+        <p>Complete home and commercial interior makeover from 3D planning and material selection to final installation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator" class="calc-section">
+    <div class="section-title">
+      <h2>Quick WhatsApp Estimate Calculator</h2>
+      <p>Select your requirement and send details directly to our team on WhatsApp</p>
+    </div>
+    <div class="calc-box">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="custName" placeholder="Enter your name" />
+      </div>
+      <div class="form-group">
+        <label>Select Service</label>
+        <select id="serviceType" onchange="calculateEstimate()">
+          <option value="1200">Modular Kitchen (Approx ₹1,200 / sq.ft)</option>
+          <option value="1100">Custom Wardrobe / Almirah (Approx ₹1,100 / sq.ft)</option>
+          <option value="850">Plywood & PVC Work / TV Unit (Approx ₹850 / sq.ft)</option>
+          <option value="35000" data-fixed="true">Designer Bed (Starting ₹35,000)</option>
+          <option value="45000" data-fixed="true">Living Room Furniture Set (Starting ₹45,000)</option>
+          <option value="1500">Turnkey Home Renovation (Approx ₹1,500 / sq.ft)</option>
+        </select>
+      </div>
+      <div class="form-group" id="areaGroup">
+        <label>Estimated Area (in Sq. Ft.)</label>
+        <input type="number" id="areaSqft" value="100" min="10" oninput="calculateEstimate()" />
+      </div>
+      <div class="estimate-result" id="estimateOutput">
+        Estimated Cost: ₹1,20,000*
+      </div>
+      <button class="btn" style="width: 100%;" onclick="sendWhatsApp()">Send Estimate on WhatsApp</button>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="contact-grid">
+      <div class="contact-item">
+        <h4>Workshop & Studio Address</h4>
+        <p>Chittolodhiya, Near Medha Dhood Factory,<br>Deoghar, Jharkhand</p>
+      </div>
+      <div class="contact-item">
+        <h4>Call / WhatsApp</h4>
+        <p>+91 7991190411</p>
+      </div>
+      <div class="contact-item">
+        <h4>Email Us</h4>
+        <p>homedecoexpert.deoghar@gmail.com</p>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 HOME DECO EXPERT | Domain: homedeco-expert.in | All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    function calculateEstimate() {
+      const select = document.getElementById('serviceType');
+      const selectedOption = select.options[select.selectedIndex];
+      const rate = parseInt(select.value);
+      const isFixed = selectedOption.getAttribute('data-fixed') === 'true';
+      const areaGroup = document.getElementById('areaGroup');
+      const area = parseInt(document.getElementById('areaSqft').value) || 0;
+
+      if (isFixed) {
+        areaGroup.style.display = 'none';
+        document.getElementById('estimateOutput').innerText = 'Starting Estimate: ₹' + rate.toLocaleString('en-IN') + '*';
+      } else {
+        areaGroup.style.display = 'block';
+        const total = rate * area;
+        document.getElementById('estimateOutput').innerText = 'Estimated Cost: ₹' + total.toLocaleString('en-IN') + '*';
+      }
+    }
+
+    function sendWhatsApp() {
+      const name = document.getElementById('custName').value || 'Customer';
+      const select = document.getElementById('serviceType');
+      const serviceText = select.options[select.selectedIndex].text;
+      const estimate = document.getElementById('estimateOutput').innerText;
+      const area = document.getElementById('areaSqft').value;
+
+      const msg = `Hello HOME DECO EXPERT,%0A*Name:* ${name}%0A*Requirement:* ${serviceText}%0A*Area:* ${area} sq.ft%0A*${estimate}*%0APlease share more details.`;
+      window.open(`https://wa.me/917991190411?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>
